@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>따끈따끈 붕어빵 - 계좌이체 안내</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f6f3ee; --ink: #1e1b18; --muted: #6b635b; --border: #e6dfd5;
+      --accent: #d95d1e; --accent-dark: #b84a14; --toss: #0064ff; --toss-soft: #eef5ff;
+      --success: #15803d; --success-soft: #ecfdf3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #fff6ed 0%, #f6f3ee 55%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px 40px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+    .cust-card {
+      width: 100%; max-width: 440px; background: #fff; border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(30, 27, 24, 0.1); border: 1px solid var(--border); overflow: hidden;
+    }
+    .cust-header {
+      background: linear-gradient(135deg, #d95d1e 0%, #ea7c2a 100%);
+      color: #fff; padding: 24px 20px 20px; text-align: center;
+    }
+    .cust-badge {
+      display: inline-block; background: rgba(255,255,255,0.22); color: #fff;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .cust-store-name { font-size: 1.65rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; word-break: keep-all; }
+    .cust-body { padding: 20px 18px 22px; }
+    .cust-account-card {
+      background: #fff8f2; border: 2px solid #f7cfb8; border-radius: 18px;
+      padding: 18px 14px; text-align: center;
+    }
+    .cust-bank { font-size: 0.94rem; font-weight: 700; color: var(--accent-dark); }
+    .cust-number {
+      font-size: 1.55rem; font-weight: 900; letter-spacing: 0.02em; color: #1c1917;
+      margin: 5px 0; font-variant-numeric: tabular-nums; word-break: break-all; user-select: all;
+    }
+    .cust-holder { font-size: 0.94rem; font-weight: 600; color: var(--muted); }
+    .cust-copy-btn {
+      width: 100%; margin-top: 14px; padding: 16px 18px; border-radius: 14px; border: none;
+      background: var(--accent); color: #fff; font-size: 1.08rem; font-weight: 800; font-family: inherit;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(217,93,30,0.28);
+    }
+    .cust-copy-btn.copied { background: var(--success); box-shadow: 0 8px 20px rgba(21,128,61,0.25); }
+    .cust-copy-feedback {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: var(--success-soft); border: 1px solid #bbf7d0; color: var(--success);
+      font-size: 0.86rem; font-weight: 700; text-align: center; line-height: 1.45;
+    }
+    .bank-launcher { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .bank-launcher-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 4px; }
+    .bank-launcher-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .bank-toss-btn {
+      width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #b6d4ff;
+      background: var(--toss-soft); color: var(--toss); font-size: 0.96rem; font-weight: 800; font-family: inherit;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    }
+    .bank-toss-badge { font-size: 0.72rem; font-weight: 700; background: var(--toss); color: #fff; padding: 3px 8px; border-radius: 999px; }
+    .bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bank-btn {
+      appearance: none; border: 1.5px solid var(--border); background: #faf8f5; color: var(--ink);
+      border-radius: 12px; padding: 12px 10px; font-size: 0.9rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .bank-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .cust-menu { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .cust-menu-title { font-size: 0.88rem; font-weight: 800; margin-bottom: 10px; }
+    .cust-menu-list { display: flex; flex-direction: column; gap: 8px; }
+    .cust-menu-item {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      background: #faf8f5; padding: 10px 13px; border-radius: 12px; border: 1px solid #efe9df;
+    }
+    .cust-menu-name { font-size: 0.92rem; font-weight: 700; }
+    .cust-menu-price { font-size: 0.92rem; font-weight: 800; color: var(--accent-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <article class="cust-card">
+    <div class="cust-header">
+      <div class="cust-badge">간편 계좌이체</div>
+      <h1 class="cust-store-name">따끈따끈 붕어빵</h1>
+    </div>
+    <div class="cust-body">
+      <div class="cust-account-card">
+        <div class="cust-bank">새마을금고</div>
+        <div class="cust-number">9003-1430-7575-0</div>
+        <div class="cust-holder">예금주: 이경수</div>
+      </div>
+
+      <button type="button" id="btn-copy-account" class="cust-copy-btn">계좌번호 복사하기</button>
+      <div id="cust-copy-feedback" class="cust-copy-feedback hidden"></div>
+
+      <section class="bank-launcher">
+        <div class="bank-launcher-title">쓰시는 은행 앱 바로 열기</div>
+        <div class="bank-launcher-sub">버튼을 누르면 계좌번호가 먼저 복사된 뒤 해당 앱이 실행됩니다.</div>
+        <button type="button" id="btn-open-toss" class="bank-toss-btn">
+          <span>토스(Toss)로 바로 보내기</span>
+          <span class="bank-toss-badge">계좌 자동 입력</span>
+        </button>
+        <div id="bank-grid" class="bank-grid"></div>
+      </section>
+
+      <section class="cust-menu">
+        <div class="cust-menu-title">메뉴 및 가격</div>
+        <div class="cust-menu-list">
+          <div class="cust-menu-item"><span class="cust-menu-name">슈크림 붕어빵 (3개)</span><span class="cust-menu-price">2,000원</span></div>
+          <div class="cust-menu-item"><span class="cust-menu-name">팥 붕어빵 (2개 / 4개)</span><span class="cust-menu-price">1,000원 / 2,000원</span></div>
+          <div class="cust-menu-item"><span class="cust-menu-name">강냉이 (1봉 / 2봉)</span><span class="cust-menu-price">3,000원 / 5,000원</span></div>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <script>
+    const PAY = {
+      digits: "9003143075750",
+      tossUrl: "supertoss://send?bank=%EC%83%88%EB%A7%88%EC%9D%84%EA%B8%88%EA%B3%A0&accountNo=9003143075750"
+    };
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const BANK_APPS = [
+      {
+        name: "카카오페이",
+        scheme: isAndroid
+          ? "intent://kakaopay/#Intent;scheme=kakaotalk;package=com.kakao.talk;end"
+          : "kakaotalk://kakaopay/",
+        color: "#ffeb00"
+      },
+      { name: "카카오뱅크", scheme: "kakaobank://", color: "#fee500" },
+      { name: "KB스타뱅킹", scheme: "kBbank://", color: "#ffb800" },
+      { name: "신한 SOL뱅크", scheme: "shinhanSol://", color: "#0046ff" },
+      { name: "우리WON뱅킹", scheme: "wooribank://", color: "#0067ac" },
+      { name: "하나원큐", scheme: "hanapush://", color: "#009591" },
+      { name: "NH올원뱅크", scheme: "nhallone://", color: "#00a651" },
+      { name: "케이뱅크", scheme: "ukbanksmartbank://", color: "#191f6d" },
+      { name: "IBK기업은행", scheme: "ionebank://", color: "#1c61b5" }
+    ];
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    const copyBtn = document.getElementById("btn-copy-account");
+    const feedback = document.getElementById("cust-copy-feedback");
+    let timer = null;
+
+    function markCopied(msg) {
+      copyBtn.classList.add("copied");
+      copyBtn.textContent = "계좌번호 복사 완료!";
+      feedback.textContent = msg;
+      feedback.classList.remove("hidden");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyBtn.textContent = "계좌번호 복사하기";
+      }, 4500);
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const ok = await copyText(PAY.digits);
+      if (ok) markCopied("복사되었습니다 (" + PAY.digits + "). 은행 앱에 붙여넣기 해서 이체해 주세요.");
+      else { feedback.textContent = "자동 복사에 실패했습니다. 위 계좌번호를 길게 눌러 복사해 주세요."; feedback.classList.remove("hidden"); }
+    });
+
+    async function copyAndLaunch(name, url, autoFill) {
+      const ok = await copyText(PAY.digits);
+      const prefix = ok ? "계좌번호(" + PAY.digits + ") 복사 완료! " : "";
+      markCopied(prefix + name + (autoFill ? " 송금 화면을" : " 앱을") + " 여는 중… 열리지 않으면 직접 실행 후 붙여넣기 하세요.");
+      setTimeout(() => { window.location.href = url; }, 120);
+    }
+
+    document.getElementById("btn-open-toss").addEventListener("click", () => {
+      copyAndLaunch("토스", PAY.tossUrl, true);
+    });
+
+    const grid = document.getElementById("bank-grid");
+    BANK_APPS.forEach((app) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bank-btn";
+      const dot = document.createElement("span");
+      dot.className = "bank-dot";
+      dot.style.backgroundColor = app.color;
+      const txt = document.createElement("span");
+      txt.textContent = app.name;
+      btn.appendChild(dot);
+      btn.appendChild(txt);
+      btn.addEventListener("click", () => copyAndLaunch(app.name, app.scheme, false));
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
