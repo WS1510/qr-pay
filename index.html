@@ -16,6 +16,8 @@
       --accent: #d95d1e;
       --accent-dark: #b84a14;
       --accent-soft: #fff1e8;
+      --toss: #0064ff;
+      --toss-soft: #eef5ff;
       --success: #15803d;
       --success-soft: #ecfdf3;
       --radius: 16px;
@@ -130,7 +132,7 @@
       margin-left: 4px;
     }
 
-    .field input,
+    .field input[type="text"],
     .field textarea {
       width: 100%;
       border: 1.5px solid var(--border);
@@ -143,7 +145,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .field input:focus,
+    .field input[type="text"]:focus,
     .field textarea:focus {
       outline: none;
       border-color: var(--accent);
@@ -160,6 +162,79 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .mode-box {
+      margin-top: 4px;
+      margin-bottom: 14px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fcfaf7;
+    }
+
+    .mode-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .mode-option input {
+      display: none;
+    }
+
+    .mode-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .mode-sub-option {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-sub-option input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+    }
+
+    .mode-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     .btn-group {
@@ -225,7 +300,7 @@
     .link-preview {
       width: 100%;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--ink);
       background: #f5f2ed;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -453,7 +528,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px 40px;
+      padding: 20px 14px 40px;
       background: linear-gradient(180deg, #fff6ed 0%, #f6f3ee 55%);
     }
 
@@ -470,7 +545,7 @@
     .cust-header {
       background: linear-gradient(135deg, #d95d1e 0%, #ea7c2a 100%);
       color: #ffffff;
-      padding: 28px 24px 24px;
+      padding: 24px 20px 20px;
       text-align: center;
     }
 
@@ -478,15 +553,15 @@
       display: inline-block;
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .cust-store-name {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -494,19 +569,19 @@
     }
 
     .cust-body {
-      padding: 22px 20px 24px;
+      padding: 20px 18px 22px;
     }
 
     .cust-account-card {
       background: #fff8f2;
       border: 2px solid #f7cfb8;
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 18px 14px;
       text-align: center;
     }
 
     .cust-bank {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--accent-dark);
     }
@@ -516,27 +591,27 @@
       font-weight: 900;
       letter-spacing: 0.02em;
       color: #1c1917;
-      margin: 6px 0;
+      margin: 5px 0;
       font-variant-numeric: tabular-nums;
       word-break: break-all;
       user-select: all;
     }
 
     .cust-holder {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--muted);
     }
 
     .cust-copy-btn {
       width: 100%;
-      margin-top: 16px;
-      padding: 17px 18px;
+      margin-top: 14px;
+      padding: 16px 18px;
       border-radius: 14px;
       border: none;
       background: var(--accent);
       color: #ffffff;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
@@ -552,28 +627,109 @@
 
     .cust-copy-feedback {
       margin-top: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--success-soft);
       border: 1px solid #bbf7d0;
       color: var(--success);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-align: center;
       line-height: 1.45;
     }
 
-    .cust-guide {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 0.82rem;
+    /* Bank App Launcher Section */
+    .bank-launcher {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bank-launcher-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .bank-launcher-sub {
+      font-size: 0.78rem;
       color: var(--muted);
-      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .bank-toss-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #b6d4ff;
+      background: var(--toss-soft);
+      color: var(--toss);
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .bank-toss-btn:active { transform: scale(0.98); }
+
+    .bank-toss-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--toss);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bank-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #faf8f5;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bank-btn:hover {
+      background: #f3eee7;
+      border-color: #d6cbbd;
+    }
+
+    .bank-btn:active {
+      transform: scale(0.97);
+    }
+
+    .bank-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .cust-menu {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px dashed var(--border);
     }
 
@@ -596,19 +752,19 @@
       align-items: baseline;
       gap: 12px;
       background: #faf8f5;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid #efe9df;
     }
 
     .cust-menu-name {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .cust-menu-price {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--accent-dark);
       white-space: nowrap;
@@ -740,12 +896,12 @@
     <header class="gen-header">
       <div>
         <h1>원터치 계좌이체 QR 안내판 생성기</h1>
-        <p>정보를 입력하면 A4 인쇄용 안내판과 손님용 계좌 복사 QR이 실시간으로 만들어집니다.</p>
+        <p>정보를 입력하면 A4 인쇄용 안내판과 계좌 복사·은행 앱 실행 QR이 실시간으로 만들어집니다.</p>
       </div>
     </header>
 
     <div id="local-warning" class="local-warning hidden">
-      현재 로컬 파일(<code>file://</code>)로 열려 있습니다. 미리보기와 인쇄는 가능하지만, <strong>실제 손님이 휴대폰으로 스캔</strong>하려면 Vercel 또는 GitHub Pages에 무료 배포한 <code>https://...</code> 주소에서 QR을 생성해 주세요.
+      현재 로컬 파일(<code>file://</code>)로 열려 있습니다. <strong>송금 메뉴(웹페이지)</strong> 모드는 배포된 <code>https://...</code> 주소에서 QR을 생성해 주세요.
     </div>
 
     <div class="gen-layout">
@@ -778,6 +934,29 @@
           <textarea id="input-menu" placeholder="슈크림 붕어빵 (3개), 2,000원"></textarea>
         </div>
 
+        <div class="mode-box">
+          <div class="mode-box-title">QR 작동 방식</div>
+          <div class="mode-toggle" role="radiogroup" aria-label="QR 모드 선택">
+            <label class="mode-option active" id="opt-url">
+              <input type="radio" name="qr-mode" value="url" checked />
+              송금 메뉴 + 은행 앱
+            </label>
+            <label class="mode-option" id="opt-text">
+              <input type="radio" name="qr-mode" value="text" />
+              계좌번호 텍스트만
+            </label>
+          </div>
+
+          <label class="mode-sub-option hidden" id="strip-hyphen-wrap">
+            <input type="checkbox" id="chk-strip-hyphen" checked />
+            하이픈(-) 빼고 숫자만 넣기 (대부분 은행 앱 호환)
+          </label>
+
+          <p class="mode-note" id="mode-note">
+            QR을 찍으면 계좌번호 복사 버튼과 주요 은행 앱(토스·카카오뱅크·KB·신한·우리·하나·NH·케이뱅크·IBK) 바로 열기 화면이 뜹니다.
+          </p>
+        </div>
+
         <div class="btn-group">
           <button type="button" id="btn-print" class="btn btn-primary">A4 인쇄 / PDF 저장</button>
           <button type="button" id="btn-copy-link" class="btn btn-secondary">손님용 링크 복사</button>
@@ -785,7 +964,7 @@
         </div>
 
         <div class="link-box">
-          <label for="share-url-display">생성된 손님용 고유 URL (QR에 담긴 주소)</label>
+          <label id="share-url-label" for="share-url-display">생성된 손님용 고유 URL (QR에 담긴 주소)</label>
           <div id="share-url-display" class="link-preview"></div>
           <div id="gen-toast" class="status-toast hidden"></div>
         </div>
@@ -812,10 +991,10 @@
 
           <div class="sign-qr-section">
             <div class="sign-qr-frame">
-              <div id="qr-container" aria-label="계좌 복사 페이지 QR코드"></div>
+              <div id="qr-container" aria-label="계좌이체 안내 QR코드"></div>
             </div>
-            <div class="sign-qr-cta">휴대폰 카메라로 QR을 스캔해 주세요</div>
-            <div class="sign-qr-sub">열린 화면에서 버튼 한 번만 누르면 계좌번호가 바로 복사됩니다</div>
+            <div id="sign-qr-cta" class="sign-qr-cta">휴대폰 카메라로 QR을 스캔해 주세요</div>
+            <div id="sign-qr-sub" class="sign-qr-sub">계좌 복사 + 쓰시는 은행 앱을 바로 열 수 있습니다</div>
           </div>
 
           <div>
@@ -832,12 +1011,12 @@
   </main>
 
   <!-- =========================
-       Customer Mode
+       Customer Mode (QR Scan)
   ========================== -->
   <main id="customer-view" class="hidden">
     <article id="cust-card" class="cust-card">
       <div class="cust-header">
-        <div class="cust-badge">계좌이체 안내</div>
+        <div class="cust-badge">간편 계좌이체</div>
         <h1 id="cust-store" class="cust-store-name"></h1>
       </div>
 
@@ -851,10 +1030,17 @@
         <button type="button" id="btn-copy-account" class="cust-copy-btn">계좌번호 복사하기</button>
         <div id="cust-copy-feedback" class="cust-copy-feedback hidden"></div>
 
-        <p class="cust-guide">
-          복사 후 토스 · 카카오뱅크 · KB · 신한 · 새마을금고 등<br />
-          평소 쓰시는 은행 앱에 붙여넣기 해서 이체해 주세요.
-        </p>
+        <section class="bank-launcher" aria-label="은행 앱 바로 열기">
+          <div class="bank-launcher-title">쓰시는 은행 앱 바로 열기</div>
+          <div class="bank-launcher-sub">버튼을 누르면 계좌번호가 먼저 복사된 뒤 해당 앱이 실행됩니다.</div>
+
+          <button type="button" id="btn-open-toss" class="bank-toss-btn">
+            <span>토스(Toss)로 바로 보내기</span>
+            <span class="bank-toss-badge">계좌 자동 입력</span>
+          </button>
+
+          <div id="bank-grid" class="bank-grid"></div>
+        </section>
 
         <section id="cust-menu-wrap" class="cust-menu hidden">
           <div class="cust-menu-title">메뉴 및 가격</div>
@@ -884,6 +1070,53 @@
         "강냉이 (1봉 / 2봉), 3,000원 / 5,000원"
       ].join("\n")
     };
+
+    const BANK_APPS = [
+      { name: "카카오뱅크", scheme: "kakaobank://", color: "#fee500" },
+      { name: "KB스타뱅킹", scheme: "kBbank://", color: "#ffb800" },
+      { name: "신한 SOL뱅크", scheme: "shinhanSol://", color: "#0046ff" },
+      { name: "우리WON뱅킹", scheme: "wooribank://", color: "#0067ac" },
+      { name: "하나원큐", scheme: "hanapush://", color: "#009591" },
+      { name: "NH올원뱅크", scheme: "nhallone://", color: "#00a651" },
+      { name: "케이뱅크", scheme: "ukbanksmartbank://", color: "#191f6d" },
+      { name: "IBK기업은행", scheme: "ionebank://", color: "#1c61b5" }
+    ];
+
+    function normalizeTossBankName(rawBank) {
+      const b = String(rawBank || "").trim();
+      const map = [
+        ["새마을", "새마을금고"],
+        ["MG새마을", "새마을금고"],
+        ["국민", "국민"],
+        ["KB", "국민"],
+        ["신한", "신한"],
+        ["우리", "우리"],
+        ["하나", "하나"],
+        ["KEB", "하나"],
+        ["농협", "농협"],
+        ["NH", "농협"],
+        ["기업", "기업"],
+        ["IBK", "기업"],
+        ["카카오뱅크", "카카오뱅크"],
+        ["카뱅", "카카오뱅크"],
+        ["토스뱅크", "토스뱅크"],
+        ["케이뱅크", "케이뱅크"],
+        ["우체국", "우체국"],
+        ["신협", "신협"],
+        ["수협", "수협"],
+        ["부산", "부산"],
+        ["경남", "경남"],
+        ["광주", "광주"],
+        ["전북", "전북"],
+        ["제주", "제주"],
+        ["iM", "iM뱅크"],
+        ["대구", "iM뱅크"]
+      ];
+      for (const [key, val] of map) {
+        if (b.toUpperCase().includes(key.toUpperCase())) return val;
+      }
+      return b.replace(/은행$/, "");
+    }
 
     function encodePayload(obj) {
       const json = JSON.stringify(obj);
@@ -975,13 +1208,23 @@
       const inputHolder = document.getElementById("input-holder");
       const inputMenu = document.getElementById("input-menu");
 
+      const modeRadios = document.querySelectorAll('input[name="qr-mode"]');
+      const optUrl = document.getElementById("opt-url");
+      const optText = document.getElementById("opt-text");
+      const stripHyphenWrap = document.getElementById("strip-hyphen-wrap");
+      const chkStripHyphen = document.getElementById("chk-strip-hyphen");
+      const modeNote = document.getElementById("mode-note");
+
       const signStore = document.getElementById("sign-store");
       const signMenuWrap = document.getElementById("sign-menu-wrap");
       const signMenuBody = document.getElementById("sign-menu-body");
       const signAccount = document.getElementById("sign-account");
       const signBankHolder = document.getElementById("sign-bank-holder");
+      const signQrSub = document.getElementById("sign-qr-sub");
       const qrContainer = document.getElementById("qr-container");
+      const shareUrlLabel = document.getElementById("share-url-label");
       const shareUrlDisplay = document.getElementById("share-url-display");
+      const btnCopyLink = document.getElementById("btn-copy-link");
       const genToast = document.getElementById("gen-toast");
 
       inputStore.value = DEFAULT_DATA.s;
@@ -990,7 +1233,9 @@
       inputHolder.value = DEFAULT_DATA.h;
       inputMenu.value = DEFAULT_DATA.m;
 
+      let currentQrPayload = "";
       let currentShareUrl = "";
+      let qrMode = "url";
       let toastTimer = null;
 
       function showToast(msg) {
@@ -1000,14 +1245,18 @@
         toastTimer = setTimeout(() => genToast.classList.add("hidden"), 2800);
       }
 
-      function renderQR(url) {
+      function renderQR(value) {
         qrContainer.innerHTML = "";
         if (typeof QRCode === "undefined") {
           qrContainer.textContent = "QR 라이브러리 로딩 실패";
           return;
         }
+        if (!value) {
+          qrContainer.textContent = "계좌번호를 입력하세요";
+          return;
+        }
         new QRCode(qrContainer, {
-          text: url,
+          text: value,
           width: 256,
           height: 256,
           colorDark: "#1c1917",
@@ -1055,21 +1304,55 @@
 
         const encoded = encodePayload(data);
         currentShareUrl = `${getBaseUrl()}?v=${encoded}`;
-        shareUrlDisplay.textContent = currentShareUrl;
-        renderQR(currentShareUrl);
+
+        if (qrMode === "text") {
+          optText.classList.add("active");
+          optUrl.classList.remove("active");
+          stripHyphenWrap.classList.remove("hidden");
+          const rawAccount = data.a;
+          currentQrPayload = chkStripHyphen.checked
+            ? (rawAccount.replace(/[^0-9]/g, "") || rawAccount)
+            : rawAccount;
+          shareUrlLabel.textContent = "QR에 담긴 값 (계좌번호 텍스트)";
+          btnCopyLink.textContent = "계좌번호 복사";
+          modeNote.textContent = "카메라로 찍으면 웹페이지가 열리지 않고 계좌번호 텍스트가 바로 떠서 한 번만 누르면 복사됩니다.";
+          signQrSub.textContent = "화면에 뜨는 계좌번호를 눌러 복사한 뒤 은행 앱에 붙여넣기 하세요";
+        } else {
+          optUrl.classList.add("active");
+          optText.classList.remove("active");
+          stripHyphenWrap.classList.add("hidden");
+          currentQrPayload = currentShareUrl;
+          shareUrlLabel.textContent = "생성된 손님용 고유 URL (QR에 담긴 주소)";
+          btnCopyLink.textContent = "손님용 링크 복사";
+          modeNote.textContent = "QR을 찍으면 계좌번호 복사 버튼과 주요 은행 앱(토스·카카오뱅크·KB·신한·우리·하나·NH·케이뱅크·IBK) 바로 열기 화면이 뜹니다.";
+          signQrSub.textContent = "계좌 복사 + 쓰시는 은행 앱을 바로 열 수 있습니다";
+        }
+
+        shareUrlDisplay.textContent = currentQrPayload || "(입력값 없음)";
+        renderQR(currentQrPayload);
       }
 
       [inputStore, inputBank, inputAccount, inputHolder, inputMenu].forEach((el) => {
         el.addEventListener("input", update);
       });
 
+      modeRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          qrMode = radio.value;
+          update();
+        });
+      });
+
+      chkStripHyphen.addEventListener("change", update);
+
       document.getElementById("btn-print").addEventListener("click", () => {
         window.print();
       });
 
-      document.getElementById("btn-copy-link").addEventListener("click", async () => {
-        const ok = await copyText(currentShareUrl);
-        showToast(ok ? "손님용 링크가 복사되었습니다!" : "복사에 실패했습니다. 주소를 직접 선택해 복사해 주세요.");
+      btnCopyLink.addEventListener("click", async () => {
+        const ok = await copyText(currentQrPayload);
+        const label = qrMode === "text" ? "계좌번호가" : "손님용 링크가";
+        showToast(ok ? `${label} 복사되었습니다!` : "복사에 실패했습니다. 값을 직접 선택해 복사해 주세요.");
       });
 
       document.getElementById("btn-preview-customer").addEventListener("click", () => {
@@ -1093,6 +1376,8 @@
       const custMenuList = document.getElementById("cust-menu-list");
       const copyBtn = document.getElementById("btn-copy-account");
       const feedback = document.getElementById("cust-copy-feedback");
+      const bankGrid = document.getElementById("bank-grid");
+      const btnOpenToss = document.getElementById("btn-open-toss");
 
       let data;
       try {
@@ -1105,11 +1390,74 @@
         return;
       }
 
-      document.title = `${data.s || "계좌이체 안내"} - 계좌번호 복사`;
+      document.title = `${data.s || "계좌이체 안내"} - 계좌 복사 및 앱 열기`;
       custStore.textContent = data.s || "계좌이체 안내";
       custBank.textContent = data.b || "";
       custAccount.textContent = data.a || "";
       custHolder.textContent = data.h ? `예금주: ${data.h}` : "";
+
+      const digitsOnly = data.a.replace(/[^0-9]/g, "") || data.a;
+      let resetTimer = null;
+
+      function markCopied(message) {
+        copyBtn.classList.add("copied");
+        copyBtn.textContent = "계좌번호 복사 완료!";
+        feedback.textContent = message;
+        feedback.classList.remove("hidden");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtn.textContent = "계좌번호 복사하기";
+        }, 4500);
+      }
+
+      copyBtn.addEventListener("click", async () => {
+        const ok = await copyText(digitsOnly);
+        if (ok) {
+          markCopied(`복사되었습니다 (${digitsOnly}). 아래 은행 앱을 누르거나 직접 열어 붙여넣기 하세요.`);
+        } else {
+          feedback.textContent = "자동 복사에 실패했습니다. 위 계좌번호를 길게 눌러 복사해 주세요.";
+          feedback.classList.remove("hidden");
+        }
+      });
+
+      async function copyAndLaunch(label, url, isAutoFill) {
+        const ok = await copyText(digitsOnly);
+        const prefix = ok ? `계좌번호(${digitsOnly}) 복사 완료! ` : "";
+        const suffix = isAutoFill
+          ? `${label} 송금 화면을 여는 중… 앱이 열리지 않으면 직접 실행 후 붙여넣기 하세요.`
+          : `${label} 앱을 여는 중… 앱이 열리지 않으면 직접 실행 후 붙여넣기 하세요.`;
+        markCopied(prefix + suffix);
+        setTimeout(() => {
+          window.location.href = url;
+        }, 120);
+      }
+
+      const tossBank = normalizeTossBankName(data.b);
+      const tossUrl = `supertoss://send?bank=${encodeURIComponent(tossBank)}&accountNo=${encodeURIComponent(digitsOnly)}`;
+      btnOpenToss.addEventListener("click", () => {
+        copyAndLaunch("토스", tossUrl, true);
+      });
+
+      BANK_APPS.forEach((app) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bank-btn";
+
+        const dot = document.createElement("span");
+        dot.className = "bank-dot";
+        dot.style.backgroundColor = app.color;
+
+        const text = document.createElement("span");
+        text.textContent = app.name;
+
+        btn.appendChild(dot);
+        btn.appendChild(text);
+        btn.addEventListener("click", () => {
+          copyAndLaunch(app.name, app.scheme, false);
+        });
+        bankGrid.appendChild(btn);
+      });
 
       const items = parseMenu(data.m);
       if (items.length > 0) {
@@ -1128,27 +1476,6 @@
           custMenuList.appendChild(row);
         });
       }
-
-      const digitsOnly = data.a.replace(/[^0-9]/g, "") || data.a;
-      let resetTimer = null;
-
-      copyBtn.addEventListener("click", async () => {
-        const ok = await copyText(digitsOnly);
-        if (ok) {
-          copyBtn.classList.add("copied");
-          copyBtn.textContent = "계좌번호 복사 완료!";
-          feedback.textContent = `복사되었습니다 (${digitsOnly}). 은행 앱에 붙여넣기 해서 이체해 주세요!`;
-          feedback.classList.remove("hidden");
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(() => {
-            copyBtn.classList.remove("copied");
-            copyBtn.textContent = "계좌번호 복사하기";
-          }, 4000);
-        } else {
-          feedback.textContent = "자동 복사에 실패했습니다. 위 계좌번호를 길게 눌러 복사해 주세요.";
-          feedback.classList.remove("hidden");
-        }
-      });
     }
 
     (function init() {
