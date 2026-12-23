@@ -1071,7 +1071,16 @@
       ].join("\n")
     };
 
+    const isAndroid = /Android/i.test(navigator.userAgent);
+
     const BANK_APPS = [
+      {
+        name: "카카오페이",
+        scheme: isAndroid
+          ? "intent://kakaopay/#Intent;scheme=kakaotalk;package=com.kakao.talk;end"
+          : "kakaotalk://kakaopay/",
+        color: "#ffeb00"
+      },
       { name: "카카오뱅크", scheme: "kakaobank://", color: "#fee500" },
       { name: "KB스타뱅킹", scheme: "kBbank://", color: "#ffb800" },
       { name: "신한 SOL뱅크", scheme: "shinhanSol://", color: "#0046ff" },
