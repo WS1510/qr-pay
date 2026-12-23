@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>원터치 계좌이체 QR 안내판 생성기</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6b635b;
+      --border: #e6dfd5;
+      --accent: #d95d1e;
+      --accent-dark: #b84a14;
+      --accent-soft: #fff1e8;
+      --success: #15803d;
+      --success-soft: #ecfdf3;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(30, 27, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================
+       Generator Mode
+    ========================= */
+    #generator-view {
+      min-height: 100vh;
+      padding: 28px 20px 60px;
+    }
+
+    .gen-header {
+      max-width: 1180px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gen-header h1 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .gen-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .local-warning {
+      max-width: 1180px;
+      margin: 0 auto 20px;
+      background: #fff8e6;
+      border: 1px solid #f5d07a;
+      color: #7c4d03;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .gen-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .gen-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fcfaf7;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      grid-column: 1 / -1;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #f7cfb8;
+    }
+    .btn-secondary:hover { background: #ffe4d3; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8f5f0; }
+
+    .link-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .link-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .link-preview {
+      width: 100%;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f5f2ed;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* =========================
+       A4 Printable Sign Preview
+    ========================= */
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preview-label {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    #sign-sheet {
+      width: 100%;
+      max-width: 620px;
+      aspect-ratio: 210 / 297;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(30, 27, 24, 0.14);
+      border: 1px solid #e7e1d8;
+      padding: 36px 38px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #sign-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #d95d1e 0%, #f59e0b 100%);
+    }
+
+    .sign-top {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .sign-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .sign-store-name {
+      font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #1c1917;
+      line-height: 1.18;
+      word-break: keep-all;
+    }
+
+    .sign-menu {
+      margin: 18px 0 14px;
+      border: 2px solid #f0e8dc;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffcf8;
+    }
+
+    .sign-menu-header {
+      background: #fff3e6;
+      color: #9a3412;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 8px 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .sign-menu table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .sign-menu td {
+      padding: 10px 16px;
+      border-top: 1px solid #f1e9dd;
+      font-size: 1rem;
+    }
+
+    .sign-menu td.m-name {
+      font-weight: 700;
+      color: #292524;
+    }
+
+    .sign-menu td.m-price {
+      text-align: right;
+      font-weight: 800;
+      color: #c2410c;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sign-qr-section {
+      text-align: center;
+      margin: 8px 0 12px;
+    }
+
+    .sign-qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 18px 14px;
+      border: 3px solid var(--accent);
+      border-radius: 20px;
+      background: #ffffff;
+    }
+
+    #qr-container {
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qr-container img,
+    #qr-container canvas {
+      width: 210px !important;
+      height: 210px !important;
+      display: block;
+    }
+
+    .sign-qr-cta {
+      margin-top: 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1c1917;
+      letter-spacing: -0.01em;
+    }
+
+    .sign-qr-sub {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sign-account-box {
+      background: #1c1917;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .sign-account-label {
+      font-size: 0.8rem;
+      color: #fdba74;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .sign-account-number {
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      word-break: break-all;
+    }
+
+    .sign-account-meta {
+      margin-top: 4px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f5f5f4;
+    }
+
+    .sign-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #78716c;
+      margin-top: 10px;
+    }
+
+    /* =========================
+       Customer Mode (QR Scan)
+    ========================= */
+    #customer-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      background: linear-gradient(180deg, #fff6ed 0%, #f6f3ee 55%);
+    }
+
+    .cust-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 18px 45px rgba(30, 27, 24, 0.1);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .cust-header {
+      background: linear-gradient(135deg, #d95d1e 0%, #ea7c2a 100%);
+      color: #ffffff;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+
+    .cust-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .cust-store-name {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+
+    .cust-body {
+      padding: 22px 20px 24px;
+    }
+
+    .cust-account-card {
+      background: #fff8f2;
+      border: 2px solid #f7cfb8;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .cust-bank {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .cust-number {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #1c1917;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .cust-holder {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cust-copy-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 17px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 93, 30, 0.28);
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .cust-copy-btn:active { transform: scale(0.98); }
+    .cust-copy-btn.copied {
+      background: var(--success);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.25);
+    }
+
+    .cust-copy-feedback {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .cust-guide {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .cust-menu {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cust-menu-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .cust-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cust-menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      background: #faf8f5;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #efe9df;
+    }
+
+    .cust-menu-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cust-menu-price {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cust-footer-link {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid #d5cdc2;
+      padding-bottom: 2px;
+    }
+
+    .cust-error {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .cust-error p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 10px 0 18px;
+    }
+
+    /* =========================
+       Print Rules (A4)
+    ========================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #generator-view {
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+
+      .gen-header,
+      .local-warning,
+      .panel,
+      .preview-label,
+      #customer-view {
+        display: none !important;
+      }
+
+      .gen-layout {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+
+      .preview-wrap {
+        display: block !important;
+      }
+
+      #sign-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 20mm 18mm 18mm !important;
+        margin: 0 auto !important;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      #sign-sheet::before {
+        height: 10mm !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sign-account-box,
+      .sign-badge,
+      .sign-menu-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      #qr-container,
+      #qr-container img,
+      #qr-container canvas {
+        width: 72mm !important;
+        height: 72mm !important;
+      }
+
+      .sign-store-name {
+        font-size: 36pt !important;
+      }
+
+      .sign-menu td {
+        font-size: 14pt !important;
+        padding: 4.5mm 6mm !important;
+      }
+
+      .sign-account-number {
+        font-size: 24pt !important;
+      }
+
+      .sign-account-meta {
+        font-size: 14pt !important;
+      }
+
+      .sign-qr-cta {
+        font-size: 16pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       Generator Mode
+  ========================== -->
+  <main id="generator-view" class="hidden">
+    <header class="gen-header">
+      <div>
+        <h1>원터치 계좌이체 QR 안내판 생성기</h1>
+        <p>정보를 입력하면 A4 인쇄용 안내판과 손님용 계좌 복사 QR이 실시간으로 만들어집니다.</p>
+      </div>
+    </header>
+
+    <div id="local-warning" class="local-warning hidden">
+      현재 로컬 파일(<code>file://</code>)로 열려 있습니다. 미리보기와 인쇄는 가능하지만, <strong>실제 손님이 휴대폰으로 스캔</strong>하려면 Vercel 또는 GitHub Pages에 무료 배포한 <code>https://...</code> 주소에서 QR을 생성해 주세요.
+    </div>
+
+    <div class="gen-layout">
+      <section class="panel" aria-label="안내판 정보 입력">
+        <div class="panel-title">가게 및 계좌 정보 입력</div>
+
+        <div class="field">
+          <label for="input-store">가게 이름</label>
+          <input id="input-store" type="text" placeholder="예: 따끈따끈 붕어빵" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="input-bank">은행명</label>
+            <input id="input-bank" type="text" placeholder="예: 새마을금고" />
+          </div>
+          <div class="field">
+            <label for="input-holder">예금주</label>
+            <input id="input-holder" type="text" placeholder="예: 이경수" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="input-account">계좌번호</label>
+          <input id="input-account" type="text" placeholder="예: 9003-1430-7575-0" inputmode="text" />
+        </div>
+
+        <div class="field">
+          <label for="input-menu">메뉴 및 가격 <span class="hint">(줄바꿈으로 메뉴 추가, 첫 쉼표로 가격 구분)</span></label>
+          <textarea id="input-menu" placeholder="슈크림 붕어빵 (3개), 2,000원"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="btn-print" class="btn btn-primary">A4 인쇄 / PDF 저장</button>
+          <button type="button" id="btn-copy-link" class="btn btn-secondary">손님용 링크 복사</button>
+          <button type="button" id="btn-preview-customer" class="btn btn-outline">손님 화면 미리보기</button>
+        </div>
+
+        <div class="link-box">
+          <label for="share-url-display">생성된 손님용 고유 URL (QR에 담긴 주소)</label>
+          <div id="share-url-display" class="link-preview"></div>
+          <div id="gen-toast" class="status-toast hidden"></div>
+        </div>
+      </section>
+
+      <section class="preview-wrap" aria-label="A4 인쇄용 안내판 미리보기">
+        <div class="preview-label">
+          <span>A4 인쇄용 미리보기 (210 × 297mm)</span>
+          <span>실시간 반영됨</span>
+        </div>
+
+        <article id="sign-sheet">
+          <div class="sign-top">
+            <div class="sign-badge">원터치 계좌이체 안내</div>
+            <h2 id="sign-store" class="sign-store-name">따끈따끈 붕어빵</h2>
+          </div>
+
+          <div id="sign-menu-wrap" class="sign-menu">
+            <div class="sign-menu-header">메뉴 및 가격</div>
+            <table>
+              <tbody id="sign-menu-body"></tbody>
+            </table>
+          </div>
+
+          <div class="sign-qr-section">
+            <div class="sign-qr-frame">
+              <div id="qr-container" aria-label="계좌 복사 페이지 QR코드"></div>
+            </div>
+            <div class="sign-qr-cta">휴대폰 카메라로 QR을 스캔해 주세요</div>
+            <div class="sign-qr-sub">열린 화면에서 버튼 한 번만 누르면 계좌번호가 바로 복사됩니다</div>
+          </div>
+
+          <div>
+            <div class="sign-account-box">
+              <div class="sign-account-label">직접 입력 시 아래 계좌로 이체해 주세요</div>
+              <div id="sign-account" class="sign-account-number">9003-1430-7575-0</div>
+              <div id="sign-bank-holder" class="sign-account-meta">새마을금고 · 예금주 이경수</div>
+            </div>
+            <div class="sign-footer">송금 후 사장님께 완료 화면을 보여주세요. 감사합니다!</div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================
+       Customer Mode
+  ========================== -->
+  <main id="customer-view" class="hidden">
+    <article id="cust-card" class="cust-card">
+      <div class="cust-header">
+        <div class="cust-badge">계좌이체 안내</div>
+        <h1 id="cust-store" class="cust-store-name"></h1>
+      </div>
+
+      <div id="cust-content" class="cust-body">
+        <div class="cust-account-card">
+          <div id="cust-bank" class="cust-bank"></div>
+          <div id="cust-account" class="cust-number"></div>
+          <div id="cust-holder" class="cust-holder"></div>
+        </div>
+
+        <button type="button" id="btn-copy-account" class="cust-copy-btn">계좌번호 복사하기</button>
+        <div id="cust-copy-feedback" class="cust-copy-feedback hidden"></div>
+
+        <p class="cust-guide">
+          복사 후 토스 · 카카오뱅크 · KB · 신한 · 새마을금고 등<br />
+          평소 쓰시는 은행 앱에 붙여넣기 해서 이체해 주세요.
+        </p>
+
+        <section id="cust-menu-wrap" class="cust-menu hidden">
+          <div class="cust-menu-title">메뉴 및 가격</div>
+          <div id="cust-menu-list" class="cust-menu-list"></div>
+        </section>
+      </div>
+
+      <div id="cust-error" class="cust-error hidden">
+        <h2>안내 정보를 불러올 수 없습니다</h2>
+        <p>QR 주소가 손상되었거나 올바르지 않습니다. 가게 안내판의 계좌번호를 직접 입력해 주세요.</p>
+        <a href="?" class="btn btn-primary" style="text-decoration:none;">안내판 생성기로 이동</a>
+      </div>
+    </article>
+
+    <a id="back-to-gen" href="#" class="cust-footer-link">내 가게 계좌이체 QR 안내판 무료로 만들기</a>
+  </main>
+
+  <script>
+    const DEFAULT_DATA = {
+      s: "따끈따끈 붕어빵",
+      b: "새마을금고",
+      a: "9003-1430-7575-0",
+      h: "이경수",
+      m: [
+        "슈크림 붕어빵 (3개), 2,000원",
+        "팥 붕어빵 (2개 / 4개), 1,000원 / 2,000원",
+        "강냉이 (1봉 / 2봉), 3,000원 / 5,000원"
+      ].join("\n")
+    };
+
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(encoded) {
+      let b64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4 !== 0) b64 += "=";
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const parsed = JSON.parse(new TextDecoder().decode(bytes));
+      return {
+        s: String(parsed.s ?? parsed.store ?? "").trim(),
+        b: String(parsed.b ?? parsed.bank ?? "").trim(),
+        a: String(parsed.a ?? parsed.account ?? "").trim(),
+        h: String(parsed.h ?? parsed.holder ?? "").trim(),
+        m: String(parsed.m ?? parsed.menu ?? "").trim()
+      };
+    }
+
+    function parseMenu(menuText) {
+      if (!menuText) return [];
+      return menuText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const commaIndex = line.indexOf(",");
+          if (commaIndex === -1) {
+            return { name: line, price: "" };
+          }
+          return {
+            name: line.slice(0, commaIndex).trim(),
+            price: line.slice(commaIndex + 1).trim()
+          };
+        });
+    }
+
+    function getBaseUrl() {
+      return window.location.href.split("?")[0].split("#")[0];
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // fallback below
+        }
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function showGeneratorMode() {
+      document.getElementById("generator-view").classList.remove("hidden");
+      if (window.location.protocol === "file:") {
+        document.getElementById("local-warning").classList.remove("hidden");
+      }
+
+      const inputStore = document.getElementById("input-store");
+      const inputBank = document.getElementById("input-bank");
+      const inputAccount = document.getElementById("input-account");
+      const inputHolder = document.getElementById("input-holder");
+      const inputMenu = document.getElementById("input-menu");
+
+      const signStore = document.getElementById("sign-store");
+      const signMenuWrap = document.getElementById("sign-menu-wrap");
+      const signMenuBody = document.getElementById("sign-menu-body");
+      const signAccount = document.getElementById("sign-account");
+      const signBankHolder = document.getElementById("sign-bank-holder");
+      const qrContainer = document.getElementById("qr-container");
+      const shareUrlDisplay = document.getElementById("share-url-display");
+      const genToast = document.getElementById("gen-toast");
+
+      inputStore.value = DEFAULT_DATA.s;
+      inputBank.value = DEFAULT_DATA.b;
+      inputAccount.value = DEFAULT_DATA.a;
+      inputHolder.value = DEFAULT_DATA.h;
+      inputMenu.value = DEFAULT_DATA.m;
+
+      let currentShareUrl = "";
+      let toastTimer = null;
+
+      function showToast(msg) {
+        genToast.textContent = msg;
+        genToast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => genToast.classList.add("hidden"), 2800);
+      }
+
+      function renderQR(url) {
+        qrContainer.innerHTML = "";
+        if (typeof QRCode === "undefined") {
+          qrContainer.textContent = "QR 라이브러리 로딩 실패";
+          return;
+        }
+        new QRCode(qrContainer, {
+          text: url,
+          width: 256,
+          height: 256,
+          colorDark: "#1c1917",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      function update() {
+        const data = {
+          s: inputStore.value.trim(),
+          b: inputBank.value.trim(),
+          a: inputAccount.value.trim(),
+          h: inputHolder.value.trim(),
+          m: inputMenu.value.trim()
+        };
+
+        signStore.textContent = data.s || "가게 이름";
+        signAccount.textContent = data.a || "계좌번호 입력";
+
+        const metaParts = [];
+        if (data.b) metaParts.push(data.b);
+        if (data.h) metaParts.push(`예금주 ${data.h}`);
+        signBankHolder.textContent = metaParts.join(" · ") || "은행명 · 예금주";
+
+        const items = parseMenu(data.m);
+        signMenuBody.innerHTML = "";
+        if (items.length === 0) {
+          signMenuWrap.classList.add("hidden");
+        } else {
+          signMenuWrap.classList.remove("hidden");
+          items.forEach((item) => {
+            const tr = document.createElement("tr");
+            const tdName = document.createElement("td");
+            tdName.className = "m-name";
+            tdName.textContent = item.name;
+            const tdPrice = document.createElement("td");
+            tdPrice.className = "m-price";
+            tdPrice.textContent = item.price;
+            tr.appendChild(tdName);
+            tr.appendChild(tdPrice);
+            signMenuBody.appendChild(tr);
+          });
+        }
+
+        const encoded = encodePayload(data);
+        currentShareUrl = `${getBaseUrl()}?v=${encoded}`;
+        shareUrlDisplay.textContent = currentShareUrl;
+        renderQR(currentShareUrl);
+      }
+
+      [inputStore, inputBank, inputAccount, inputHolder, inputMenu].forEach((el) => {
+        el.addEventListener("input", update);
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("btn-copy-link").addEventListener("click", async () => {
+        const ok = await copyText(currentShareUrl);
+        showToast(ok ? "손님용 링크가 복사되었습니다!" : "복사에 실패했습니다. 주소를 직접 선택해 복사해 주세요.");
+      });
+
+      document.getElementById("btn-preview-customer").addEventListener("click", () => {
+        window.open(currentShareUrl, "_blank", "noopener");
+      });
+
+      update();
+    }
+
+    function showCustomerMode(encoded) {
+      document.getElementById("customer-view").classList.remove("hidden");
+      document.getElementById("back-to-gen").href = getBaseUrl();
+
+      const custStore = document.getElementById("cust-store");
+      const custBank = document.getElementById("cust-bank");
+      const custAccount = document.getElementById("cust-account");
+      const custHolder = document.getElementById("cust-holder");
+      const custContent = document.getElementById("cust-content");
+      const custError = document.getElementById("cust-error");
+      const custMenuWrap = document.getElementById("cust-menu-wrap");
+      const custMenuList = document.getElementById("cust-menu-list");
+      const copyBtn = document.getElementById("btn-copy-account");
+      const feedback = document.getElementById("cust-copy-feedback");
+
+      let data;
+      try {
+        data = decodePayload(encoded);
+        if (!data.a && !data.s) throw new Error("empty");
+      } catch (_) {
+        custStore.textContent = "안내 페이지 오류";
+        custContent.classList.add("hidden");
+        custError.classList.remove("hidden");
+        return;
+      }
+
+      document.title = `${data.s || "계좌이체 안내"} - 계좌번호 복사`;
+      custStore.textContent = data.s || "계좌이체 안내";
+      custBank.textContent = data.b || "";
+      custAccount.textContent = data.a || "";
+      custHolder.textContent = data.h ? `예금주: ${data.h}` : "";
+
+      const items = parseMenu(data.m);
+      if (items.length > 0) {
+        custMenuWrap.classList.remove("hidden");
+        items.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "cust-menu-item";
+          const name = document.createElement("span");
+          name.className = "cust-menu-name";
+          name.textContent = item.name;
+          const price = document.createElement("span");
+          price.className = "cust-menu-price";
+          price.textContent = item.price;
+          row.appendChild(name);
+          row.appendChild(price);
+          custMenuList.appendChild(row);
+        });
+      }
+
+      const digitsOnly = data.a.replace(/[^0-9]/g, "") || data.a;
+      let resetTimer = null;
+
+      copyBtn.addEventListener("click", async () => {
+        const ok = await copyText(digitsOnly);
+        if (ok) {
+          copyBtn.classList.add("copied");
+          copyBtn.textContent = "계좌번호 복사 완료!";
+          feedback.textContent = `복사되었습니다 (${digitsOnly}). 은행 앱에 붙여넣기 해서 이체해 주세요!`;
+          feedback.classList.remove("hidden");
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.textContent = "계좌번호 복사하기";
+          }, 4000);
+        } else {
+          feedback.textContent = "자동 복사에 실패했습니다. 위 계좌번호를 길게 눌러 복사해 주세요.";
+          feedback.classList.remove("hidden");
+        }
+      });
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const v = params.get("v");
+      if (v) {
+        showCustomerMode(v);
+      } else {
+        showGeneratorMode();
+      }
+    })();
+  </script>
+</body>
+</html>
